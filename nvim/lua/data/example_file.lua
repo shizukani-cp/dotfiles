@@ -2,7 +2,7 @@ return {
     "The day before yesterday was so bad day.",
     "My code exploded five times in one minute.",
     "The compiler screamed. I screamed back.",
-    "My tea spilled on the keyboard, so now the spacebar says “s” sometimes.",
+    'My tea spilled on the keyboard, so now the spacebar says "s" sometimes.',
     "Git refused to push, like even the cloud rejected me.",
     "Even my cat left the room. It was emotional damage.",
     "I went to sleep with one eye open, afraid of runtime errors in my dreams.",
