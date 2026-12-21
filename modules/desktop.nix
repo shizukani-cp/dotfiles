@@ -180,7 +180,7 @@ in
         enabled = true;
       };
     };
-    extraConfig = {
+    settings = {
       modi = "combi";
       show-icons = true;
     };

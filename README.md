@@ -4,7 +4,7 @@ My NixOS + Home Manager configuration. Fully declarative system & environment se
 
 ## What's Inside
 
-- **NixOS 26.05** system configuration
+- **NixOS 26.11** system configuration
 - **Home Manager** for user environment (CLI, desktop, terminal)
 - **Neovim** config (Lua, compiled bytecode) with ddc.vim, ddu.vim, denops
 - **Sway** Wayland window manager

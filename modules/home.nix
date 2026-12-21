@@ -23,7 +23,7 @@
     glibc
     gnumake
     krita
-    libreoffice-fresh
+    libreoffice
     nil
     nixfmt
     pkgs-unstable.neovim

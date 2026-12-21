@@ -97,8 +97,9 @@ in
 {
   home.username = "shizukani-cp";
   home.homeDirectory = "/home/shizukani-cp";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   home.pointerCursor = {
+    enable = true;
     package = pkgs.catppuccin-cursors.frappeLavender;
     name = "catppuccin-frappe-lavender-cursors";
     size = 24;
