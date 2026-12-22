@@ -38,41 +38,7 @@
         "type": "github"
       }
     },
-    "neovim-stable": {
-      "inputs": {
-        "nixpkgs": "nixpkgs"
-      },
-      "locked": {
-        "lastModified": 1789798342,
-        "narHash": "sha256-dtIbG4KhbE/YrVYRHMWe9cseXTXNMyg0pOeeQjeTLnI=",
-        "owner": "shizukani-cp",
-        "repo": "neovim-stable-overlay",
-        "rev": "ee28f2257a0c3eb68daae6f161e4373e8d8bee3c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shizukani-cp",
-        "repo": "neovim-stable-overlay",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1791260994,
-        "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
         "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
@@ -92,8 +58,7 @@
       "inputs": {
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
-        "neovim-stable": "neovim-stable",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       }
     },
     "systems": {

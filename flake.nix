@@ -6,7 +6,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    neovim-stable.url = "github:shizukani-cp/neovim-stable-overlay";
   };
 
   outputs =
@@ -15,7 +14,6 @@
       nixpkgs,
       flake-utils,
       home-manager,
-      neovim-stable,
       ...
     }@inputs:
     let
@@ -72,7 +70,7 @@
         config = {
           allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "widevine-cdm" ];
         };
-        overlays = [ neovim-stable.overlays.default ];
+        overlays = [ ];
       };
     in
     {
