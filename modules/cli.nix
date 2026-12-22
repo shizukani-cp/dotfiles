@@ -87,6 +87,7 @@
       _p = ''
         #compdef p
         _path_files -W "$PROJECTS_DIR" -/
+        _path_files -W "$PROJECTS_DIR/.." -/
       '';
     };
     initContent = ''
