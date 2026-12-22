@@ -78,12 +78,10 @@
     };
     siteFunctions = {
       p = ''
-        if [ -d "./.venv" ]; then
-            deactivate
-        fi
-        cd "$PROJECTS_DIR/$1"
-        if [ -d "./.venv" ]; then
-            source ./.venv/bin/activate
+        if [[ "$1" == */* ]]; then
+          cd "''${PROJECTS_DIR%/*}/$1"
+        else
+          cd "$PROJECTS_DIR/$1"
         fi
       '';
       _p = ''
