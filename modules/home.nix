@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   color-palette,
   no-hash-color-palette,
   ...
@@ -26,7 +25,7 @@
     libreoffice
     nil
     nixfmt
-    pkgs-unstable.neovim
+    neovim
     shotcut
     trash-cli
     tree

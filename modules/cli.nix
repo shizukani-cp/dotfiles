@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-unstable,
   color-palette,
   no-hash-color-palette,
   ...
@@ -396,7 +395,7 @@
       core = {
         autocrlf = false;
         pager = "${pkgs.ov}/bin/ov -c";
-        editor = "${pkgs-unstable.neovim}/bin/nvim";
+        editor = "${pkgs.neovim}/bin/nvim";
       };
       init = {
         defaultBranch = "main";

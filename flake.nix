@@ -1,10 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     neovim-stable.url = "github:shizukani-cp/neovim-stable-overlay";
@@ -14,7 +13,6 @@
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       flake-utils,
       home-manager,
       neovim-stable,
@@ -69,8 +67,7 @@
         else
           str;
       no-hash-color-palette = builtins.mapAttrs (name: value: removeHash value) color-palette;
-      pkgs = nixpkgs.legacyPackages.${system};
-      pkgs-unstable = import nixpkgs-unstable {
+      pkgs = import nixpkgs {
         inherit system;
         config = {
           allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "widevine-cdm" ];
@@ -82,7 +79,7 @@
       nixosConfigurations."shizukani-cp" = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit pkgs-unstable color-palette no-hash-color-palette;
+          inherit color-palette no-hash-color-palette;
         };
         modules = [
           ./modules/configuration.nix
@@ -91,7 +88,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = {
-              inherit pkgs-unstable color-palette no-hash-color-palette;
+              inherit color-palette no-hash-color-palette;
             };
             home-manager.users.shizukani-cp = import ./modules/home.nix;
           }

@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 let
   coreutils_bin = "${pkgs.coreutils}/bin";
   modifier = "Mod4";
@@ -21,10 +21,10 @@ let
 
     ${coreutils_bin}/touch "$FILE_PATH"
 
-    ${pkgs-unstable.neovim}/bin/nvim --server "$MY_PIPE" --remote-send "<Cmd>e $FILE_PATH<Cr>"
-    ${pkgs.foot}/bin/foot -T "vime - foot" ${pkgs-unstable.neovim}/bin/nvim --server "$MY_PIPE" --remote-ui "$FILE_PATH"
+    ${pkgs.neovim}/bin/nvim --server "$MY_PIPE" --remote-send "<Cmd>e $FILE_PATH<Cr>"
+    ${pkgs.foot}/bin/foot -T "vime - foot" ${pkgs.neovim}/bin/nvim --server "$MY_PIPE" --remote-ui "$FILE_PATH"
 
-    ${pkgs-unstable.neovim}/bin/nvim --server "$MY_PIPE" --remote-send "<Cmd>qa!<Cr>" 2>/dev/null || true
+    ${pkgs.neovim}/bin/nvim --server "$MY_PIPE" --remote-send "<Cmd>qa!<Cr>" 2>/dev/null || true
     ${pkgs.netcat-openbsd}/bin/nc -U "$SOCK_PATH" <<< "RELEASE $MY_PIPE" >/dev/null
 
     if [ -f "$FILE_PATH" ]; then
@@ -80,7 +80,7 @@ in
       };
       keybindings = {
         "${modifier}+Return" =
-          "exec ${pkgs.foot}/bin/foot , exec ${pkgs-unstable.qutebrowser}/bin/qutebrowser";
+          "exec ${pkgs.foot}/bin/foot , exec ${pkgs.qutebrowser}/bin/qutebrowser";
         "${modifier}+d" = "exec ${pkgs.rofi}/bin/rofi -show drun";
         "${modifier}+v" =
           "exec ${pkgs.cliphist}/bin/cliphist list | ${pkgs.rofi}/bin/rofi -dmenu | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy";
