@@ -80,6 +80,8 @@
       p = ''
         if [[ "$1" == */* ]]; then
           cd "''${PROJECTS_DIR%/*}/$1"
+        elif [[ -z "$1" ]]; then
+          cd "''${PROJECTS_DIR%/*}"
         else
           cd "$PROJECTS_DIR/$1"
         fi
