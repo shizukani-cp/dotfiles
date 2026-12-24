@@ -71,20 +71,22 @@ let
   vime-manager = pkgs.writers.writePython3Bin "vime-manager" {
     libraries = [ ];
   } (builtins.readFile ../files/vime.py);
-  skk-jisyo = builtins.listToAttrs (
-    map
-      (name: {
-        name = "skk/SKK-JISYO.${name}";
-        value = {
-          source = "${pkgs.skkDictionaries.${lib.toLower name}}/share/skk/SKK-JISYO.${name}";
-        };
-      })
-      [
-        "L"
-        "geo"
-        "station"
-      ]
-  ) // {
+  skk-jisyo =
+    builtins.listToAttrs (
+      map
+        (name: {
+          name = "skk/SKK-JISYO.${name}";
+          value = {
+            source = "${pkgs.skkDictionaries.${lib.toLower name}}/share/skk/SKK-JISYO.${name}";
+          };
+        })
+        [
+          "L"
+          "geo"
+          "station"
+        ]
+    )
+    // {
       "skk/SKK-JISYO.maru-num" = {
         source = pkgs.fetchurl {
           url = "https://raw.githubusercontent.com/Lttce/skk-maru-num/main/SKK-JISYO.maru-num";
@@ -118,12 +120,12 @@ in
     "x-scheme-handler/https" = "org.qutebrowser.qutebrowser.desktop";
   };
   home.sessionVariables = {
-    DOTFILES_DIR = "${config.home.sessionVariables.PROJECTS_DIR}/dotfiles";
+    DOTFILES_DIR = "${config.home.sessionVariables.PROJECTS_DIR}/shizukani-cp/dotfiles";
     EDITOR = "nvim";
     LANG = "ja_JP.UTF-8";
     LESSCHARSET = "utf-8";
     PATH = "$HOME/.local/bin:$PATH";
-    PROJECTS_DIR = "${config.home.homeDirectory}/workspace/github.com/shizukani-cp";
+    PROJECTS_DIR = "${config.home.homeDirectory}/workspace/github.com";
     SCRATCH_DIR = "${config.home.homeDirectory}/scratch";
   };
   systemd.user.services.nvim-vime = {

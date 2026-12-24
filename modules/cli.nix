@@ -79,17 +79,17 @@
     siteFunctions = {
       p = ''
         if [[ "$1" == */* ]]; then
-          cd "''${PROJECTS_DIR%/*}/$1"
-        elif [[ -z "$1" ]]; then
-          cd "''${PROJECTS_DIR%/*}"
-        else
           cd "$PROJECTS_DIR/$1"
+        elif [[ -z "$1" ]]; then
+          cd "$PROJECTS_DIR"
+        else
+          cd "$PROJECTS_DIR/shizukani-cp/$1"
         fi
       '';
       _p = ''
         #compdef p
+        _path_files -W "$PROJECTS_DIR/shizukani-cp" -/
         _path_files -W "$PROJECTS_DIR" -/
-        _path_files -W "$PROJECTS_DIR/.." -/
       '';
     };
     initContent = ''

@@ -167,7 +167,7 @@ To modify the keyboard layout, edit `modules/keyd.nix`. The layout is organized 
 
 Set in `modules/env.nix`:
 
-- `PROJECTS_DIR`: `~/workspace/github.com/shizukani-cp`
+- `PROJECTS_DIR`: `~/workspace/github.com`
 - `SCRATCH_DIR`: `~/scratch`
 - `DOTFILES_DIR`: Points to this repo
 - `EDITOR`: `nvim`
