@@ -16,6 +16,7 @@
       "ghmbeldphafepmbegfdlkpapadhbakde" # Proton Pass
       "jplgfhpmjnbigmhklmmbgecoobifkmpa" # Proton VPN
       "gmloihcgbhbonllenincdakeijmikcne" # QR Scanner
+      "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
     ];
     extraOpts = {
       "PasswordManagerEnabled" = false;
