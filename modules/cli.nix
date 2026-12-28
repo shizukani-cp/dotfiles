@@ -214,7 +214,7 @@
                 style = "full";
                 max_depth = 0;
                 mapped_locations = {
-                  "~/workspace/github.com/" = "󰃖";
+                  "~/workspace/github.com/" = "";
                 };
               };
             }
