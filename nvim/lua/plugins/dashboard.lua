@@ -16,7 +16,7 @@ local function config(manager)
                     key = "n",
                     keymap_hl = "New File",
                     desc = "New File",
-                    action = "ene | startinsert",
+                    action = "ene | set filetype=markdown | startinsert",
                 },
                 {
                     icon = "  ",
