@@ -10,7 +10,7 @@
             # 左手上段
             q = "layer(function_layer)";
             w = "layer(symbols_layer)";
-            e = "layer(shift_layer)";
+            e = ""; # 一等地は実験用地だ!いいな!
             r = "layer(special_layer)";
             t = "layer(number_layer)";
             # 左手中段
@@ -45,10 +45,10 @@
             dot = "g";
             slash = "w";
 
-            # マウス操作
+            # Spaceと愉快な仲間たち
             muhenkan = "leftmouse";
-            space = "scrolldown";
             henkan = "rightmouse";
+            space = "layer(shift_layer)";
           };
           "shift_layer:S" = {
             space = "scrollup";
